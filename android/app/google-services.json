@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "93992435427",
+    "project_id": "catalogoesports",
+    "storage_bucket": "catalogoesports.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:93992435427:android:45dbf7de37919f1e278fd6",
+        "android_client_info": {
+          "package_name": "com.example.catalogo_esports_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyChKLogPL5o8fhHKGBoCvox4JlqJCukrTI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
