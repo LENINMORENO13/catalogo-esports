@@ -1,4 +1,5 @@
 import 'package:catalogo_esports_app/firebase_options.dart';
+import 'package:catalogo_esports_app/views/home_view.dart';
 import 'package:catalogo_esports_app/views/lista_juegos_view.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -16,10 +17,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
-      initialRoute: '/',
+      title: 'Catalogo eSports',
+      initialRoute: '/home',
       routes: {
-        '/': (context) => const ListaJuegosView()
+        '/': (context) => const ListaJuegosView(),
+        '/home': (context) => const HomeView()
       },
     );
   }

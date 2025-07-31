@@ -2,6 +2,7 @@ import 'package:catalogo_esports_app/services/firestore_service.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
+
 class ListaJuegosView extends StatefulWidget {
   const ListaJuegosView({super.key});
 
@@ -14,7 +15,7 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
   final TextEditingController juegoCrtl = TextEditingController();
   final TextEditingController generoCrtl = TextEditingController();
   final TextEditingController plataformaCrtl = TextEditingController();
-  final TextEditingController juegadorDestacadoCrtl = TextEditingController();
+  final TextEditingController jugadorDestacadoCrtl = TextEditingController();
   final TextEditingController imagenUrlCrtl = TextEditingController();
 
   @override
@@ -46,14 +47,17 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
                 String juegoId = juegoSnapshot.id;
                 Map<String, dynamic> juegoMap =
                     juegoSnapshot.data() as Map<String, dynamic>;
-                String juego = juegoMap['juegos'];
-                String genero = juegoMap['genero'];
-                String plataforma = juegoMap['plataforma'];
-                String juegadorDestacado = juegoMap['juegadorDestacado'];
-                String imagenUrl = juegoMap['imagenUrl'] ?? '';
-                
+                String juego = juegoMap['juegos'] ?? 'Sin nombre';
+                String genero = juegoMap['genero'] ?? 'Sin genero';
+                String plataforma = juegoMap['plataforma'] ?? 'Sin plataforma';
+                String jugadorDestacado = juegoMap['jugadorDestacado'] ?? 'Sin jugador destacado';
+                String imagenUrl = juegoMap['imagenUrl'] ?? 'Sin iamgen';
+
                 return Card(
                   elevation: 4,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12), // bordes redondeados
+                  ),
                   child: Padding(
                     padding: const EdgeInsets.all(10),
                     child: Column(
@@ -61,24 +65,22 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
                       children: [
                         Text(
                           juego,
-                          style: const TextStyle(fontWeight: FontWeight.bold)
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
-                        Text(genero,
-                        style:  const TextStyle(fontWeight: FontWeight.bold)
+                        Text(
+                          genero,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
-                        Text(plataforma,
-                        style: TextStyle(fontWeight: FontWeight.bold)
+                        Text(
+                          plataforma,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
-                        Text(juegadorDestacado,
-                        style: const TextStyle(fontWeight: FontWeight.bold)
+                        Text(
+                          jugadorDestacado,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
-                        Image.network(
-                          imagenUrl,
-                          height: 100,
-                          width: 100,
-                          fit: BoxFit.cover,
-                        ),
-                        const SizedBox(height: 10),
+                        Image(image: NetworkImage('https://blog.logomyway.com/wp-content/uploads/2021/01/fortnite-logo-1024x324.jpg')),
+                        const SizedBox(height: 5),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -86,13 +88,19 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
                               onPressed: () {
                                 mostrarDialogoAgregar(context, id: juegoId);
                               },
-                              icon: const Icon(Icons.add),
+                              icon: const Icon(Icons.update),
+                              color: Colors.blue,            // color azul para actualizar
+                              tooltip: 'Actualizar juego',  // ayuda visual
+                              splashRadius: 24,
                             ),
                             IconButton(
                               onPressed: () {
                                 firestoreService.eliminarJuego(juegoId);
                               },
                               icon: const Icon(Icons.delete),
+                              color: Colors.red,             // rojo para eliminar
+                              tooltip: 'Eliminar juego',
+                              splashRadius: 24,
                             ),
                           ],
                         ),
@@ -109,9 +117,10 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
+          
           mostrarDialogoAgregar(context);
-          //Aqui se abira el dialogo apra agregar nuevos jeugos
         },
+        backgroundColor: Colors.green,  // verde para agregar
         child: const Icon(Icons.add),
       ),
     );
@@ -132,43 +141,43 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
                 TextField(
                   controller: juegoCrtl,
                   decoration: const InputDecoration(
-                    hintText: ('Ingrese el nombre del juego'),
+                    hintText: 'Ingrese el nombre del juego',
                   ),
                 ),
                 TextField(
                   controller: generoCrtl,
-                  decoration: InputDecoration(
-                    hintText: ('Ingrese el genero del juego')
+                  decoration: const InputDecoration(
+                    hintText: 'Ingrese el genero del juego',
                   ),
                 ),
                 TextField(
                   controller: plataformaCrtl,
-                  decoration: InputDecoration(
-                    hintText: ('Ingrese la plataforma del juego')
+                  decoration: const InputDecoration(
+                    hintText: 'Ingrese la plataforma del juego',
                   ),
                 ),
                 TextField(
-                  controller: juegadorDestacadoCrtl,
-                  decoration: InputDecoration(
-                    hintText: ('Ingrese el jugador destacado del juego')
+                  controller: jugadorDestacadoCrtl,
+                  decoration: const InputDecoration(
+                    hintText: 'Ingrese el jugador destacado del juego',
                   ),
                 ),
                 TextField(
                   controller: imagenUrlCrtl,
-                  decoration: InputDecoration(
-                    hintText: ('Ingrese la imagen del juego')
+                  decoration: const InputDecoration(
+                    hintText: 'Ingrese la imagen del juego',
                   ),
-                )
+                ),
               ],
             ),
           ),
           actions: [
             ElevatedButton.icon(
-              onPressed: () {
+              onPressed: () async {
                 final textoJuego = juegoCrtl.text.trim();
                 final textoGenero = generoCrtl.text.trim();
                 final plataforma = plataformaCrtl.text.trim();
-                final jugadorDestacado = juegadorDestacadoCrtl.text.trim();
+                final jugadorDestacado = jugadorDestacadoCrtl.text.trim();
                 final imagenUrl = imagenUrlCrtl.text.trim();
                 if (textoJuego.isEmpty) return;
                 if (textoGenero.isEmpty) return;
@@ -179,7 +188,7 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
                 if (id == null) {
                   firestoreService.agregarJuego(textoJuego, textoGenero, plataforma, jugadorDestacado, imagenUrl);
                 } else {
-                  firestoreService.actualizarJuego(id, textoJuego);
+                  await firestoreService.actualizarJuego(id, textoJuego);
                 }
                 juegoCrtl.clear();
                 Navigator.pop(context);
