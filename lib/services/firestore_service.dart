@@ -28,8 +28,14 @@ class FirestoreService {
     return juegos.orderBy('juegos', descending: true).snapshots();
   }
 
-  Future<void> actualizarJuego(String docId, String nuevojuego) {
-    return juegos.doc(docId).update({'juegos': nuevojuego});
+  Future<void> actualizarJuego(String docId, String nuevojuego, String genero, String plataforma, String jugadorDestacado, String imagenUrl)async{
+    await FirebaseFirestore.instance.collection('juegos').doc(docId).update({
+      'juegos': nuevojuego,
+      'genero': genero,
+      'plataforma':plataforma,
+      'jugadorDestacado': jugadorDestacado,
+      'imagenUrl': imagenUrl,  
+    });
   }
 
   Future<void> eliminarJuego(String id) {
