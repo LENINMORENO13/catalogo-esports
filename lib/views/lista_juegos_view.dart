@@ -9,32 +9,66 @@ class ListaJuegosView extends StatefulWidget {
   State<ListaJuegosView> createState() => _ListaJuegosViewState();
 }
 
+final List<String> plataformas = [
+  'PC',
+  'PlayStation',
+  'Xbox',
+  'Nintendo Switch',
+  'Mobile',
+];
+
+final List<String> generos = [
+  'Acción',
+  'Aventura',
+  'Deportes',
+  'Estrategia',
+  'RPG',
+  'Simulación',
+];
+
+final List<String> imagenesEjemplo = [
+  'assets/images/VALORANT.jpg',
+  'assets/images/APEX.jpg',
+  'assets/images/FIFA25.jpg',
+  'assets/images/FORNITE.jpg',
+  'assets/images/COD-WARZONE.jpg',
+  'assets/images/NBA2K.jpg',
+  'assets/images/LOL.jpg',
+  'assets/images/TEKKEN8.jpg',
+  'assets/images/ROCKET-LEAGUE.jpg',
+  'assets/images/COUNTER-STRIKER.jpg',
+  'assets/images/DOTA2.jpg',
+  'assets/images/STREET-FIGHTER.jpg',
+  'assets/images/OVERWATCH2.jpg',
+];
+
 class _ListaJuegosViewState extends State<ListaJuegosView> {
+  String? plataformaSeleccionada;
+  String? generoSeleccionado;
   final FirestoreService firestoreService = FirestoreService();
   final TextEditingController juegoCrtl = TextEditingController();
-  final TextEditingController generoCrtl = TextEditingController();
-  final TextEditingController plataformaCrtl = TextEditingController();
   final TextEditingController jugadorDestacadoCrtl = TextEditingController();
   final TextEditingController imagenUrlCrtl = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0A0A0A),
+      backgroundColor: const Color(0xFF1D1F23),  // Fondo oscuro gamer
       appBar: AppBar(
         title: const Text(
           'Catálogo eSports',
           style: TextStyle(
             fontWeight: FontWeight.bold,
-            color: Color(0xFF00C8FF),
+            fontFamily: 'RussoOne',  // Tipografía gamer
+            color: Colors.white,
             letterSpacing: 1.5,
           ),
         ),
-        backgroundColor: const Color(0xFF1E1E1E),
+        backgroundColor: const Color(0xFF2C2F36),  // Fondo oscuro
         foregroundColor: Colors.white,
         centerTitle: true,
         shape: const Border(
-          bottom: BorderSide(color: Color(0xFF00C8FF), width: 2.0),
+          bottom: BorderSide(color: Color(0xFF00C8FF), width: 3.0),  // Línea inferior azul neón
         ),
       ),
       body: StreamBuilder(
@@ -70,8 +104,7 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
               crossAxisCount: 2,
               crossAxisSpacing: 16,
               mainAxisSpacing: 16,
-              childAspectRatio:
-                  0.75, // Ajuste final para resolver el desbordamiento
+              childAspectRatio: 0.75, // Ajuste final para resolver el desbordamiento
             ),
             itemCount: listadeJuegos.length,
             itemBuilder: (context, index) {
@@ -97,13 +130,20 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
                 },
                 child: Container(
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1E1E1E),
+                    gradient: LinearGradient(
+                      colors: [
+                        Color(0xFF2A2E36), // Color base oscuro
+                        Color(0xFF1A1F26), // Sombra más profunda
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.5),
+                        color: Colors.black.withOpacity(0.6), // Sombra más fuerte
                         spreadRadius: 2,
-                        blurRadius: 10,
+                        blurRadius: 12,
                         offset: const Offset(0, 6),
                       ),
                     ],
@@ -116,21 +156,11 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
                         ClipRRect(
                           borderRadius: BorderRadius.circular(12),
                           child: (imagenUrl.isNotEmpty)
-                              ? Image.network(
+                              ? Image.asset(
                                   imagenUrl,
-                                  height: 80,
-                                  width: double.infinity,
+                                  height: 100,
                                   fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) {
-                                    return Container(
-                                      height: 80,
-                                      color: Colors.grey[800],
-                                      child: const Icon(
-                                        Icons.broken_image,
-                                        color: Colors.white54,
-                                      ),
-                                    );
-                                  },
+                                  width: double.infinity,
                                 )
                               : Container(
                                   height: 80,
@@ -145,10 +175,10 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
                         Text(
                           juego,
                           style: const TextStyle(
-                            fontSize: 16,
+                            fontSize: 20,
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
-                            letterSpacing: 0.5,
+                            letterSpacing: 1.5,
                           ),
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
@@ -157,8 +187,8 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
                         Text(
                           "Género: $genero",
                           style: const TextStyle(
-                            color: Colors.white54,
-                            fontSize: 10,
+                            color: Colors.white70,
+                            fontSize: 12,
                           ),
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
@@ -166,20 +196,26 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
                         Text(
                           "Plataforma: $plataforma",
                           style: const TextStyle(
-                            color: Colors.white54,
-                            fontSize: 10,
+                            color: Colors.white70,
+                            fontSize: 12,
                           ),
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
                         ),
-
-                        const Spacer(), // Empuja el contenido hacia arriba y los botones hacia abajo
+                        const Spacer(),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             Container(
                               decoration: BoxDecoration(
-                                color: Colors.yellow.shade700,
+                                gradient: LinearGradient(
+                                  colors: [
+                                    Colors.blue.shade600,
+                                    Colors.blue.shade400,
+                                  ],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                ),
                                 shape: BoxShape.circle,
                               ),
                               child: IconButton(
@@ -243,14 +279,14 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
   }) {
     if (juegoExistente != null) {
       juegoCrtl.text = juegoExistente['juegos'] ?? '';
-      generoCrtl.text = juegoExistente['genero'] ?? '';
-      plataformaCrtl.text = juegoExistente['plataforma'] ?? '';
+      generoSeleccionado = juegoExistente['genero'] ?? '';
+      plataformaSeleccionada = juegoExistente['plataforma'] ?? '';
       jugadorDestacadoCrtl.text = juegoExistente['jugadorDestacado'] ?? '';
       imagenUrlCrtl.text = juegoExistente['imagenUrl'] ?? '';
     } else {
       juegoCrtl.clear();
-      generoCrtl.clear();
-      plataformaCrtl.clear();
+      generoSeleccionado = null;
+      plataformaSeleccionada = null;
       jugadorDestacadoCrtl.clear();
       imagenUrlCrtl.clear();
     }
@@ -259,53 +295,128 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          backgroundColor: const Color(0xFF212121),
+          backgroundColor: const Color(0xFF212121), // Fondo oscuro
           title: Text(
             id == null ? 'Agregar juego' : 'Actualizar juego',
             style: const TextStyle(color: Colors.white),
           ),
           content: SingleChildScrollView(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 TextField(
                   controller: juegoCrtl,
-                  style: const TextStyle(color: Colors.white),
-                  decoration: const InputDecoration(
-                    hintText: 'Nombre del juego',
-                    hintStyle: TextStyle(color: Colors.white54),
+                  style: const TextStyle(color: Colors.white, fontSize: 16),
+                  decoration: InputDecoration(
+                    labelText: 'Nombre del juego',
+                    labelStyle: const TextStyle(color: Colors.white),
+                    filled: true,
+                    fillColor: const Color(0xFF2C2C2C),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                 ),
-                TextField(
-                  controller: generoCrtl,
-                  style: const TextStyle(color: Colors.white),
-                  decoration: const InputDecoration(
-                    hintText: 'Género',
-                    hintStyle: TextStyle(color: Colors.white54),
+                const SizedBox(height: 12),
+                // Género
+                DropdownButtonFormField<String>(
+                  decoration: InputDecoration(
+                    labelText: 'Género',
+                    labelStyle: const TextStyle(color: Colors.white),
+                    filled: true,
+                    fillColor: const Color(0xFF2C2C2C),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
+                  dropdownColor: const Color(0xFF2C2C2C),
+                  style: const TextStyle(color: Colors.white, fontSize: 14),
+                  value: generoSeleccionado,
+                  items: generos.map((genero) {
+                    return DropdownMenuItem(value: genero, child: Text(genero));
+                  }).toList(),
+                  onChanged: (valor) {
+                    setState(() {
+                      generoSeleccionado = valor;
+                    });
+                  },
                 ),
-                TextField(
-                  controller: plataformaCrtl,
-                  style: const TextStyle(color: Colors.white),
-                  decoration: const InputDecoration(
-                    hintText: 'Plataforma',
-                    hintStyle: TextStyle(color: Colors.white54),
+                const SizedBox(height: 12),
+                // Plataforma
+                DropdownButtonFormField<String>(
+                  decoration: InputDecoration(
+                    labelText: 'Plataforma',
+                    labelStyle: const TextStyle(color: Colors.white),
+                    filled: true,
+                    fillColor: const Color(0xFF2C2C2C),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
+                  dropdownColor: const Color(0xFF2C2C2C),
+                  style: const TextStyle(color: Colors.white, fontSize: 14),
+                  value: plataformaSeleccionada,
+                  items: plataformas.map((plataforma) {
+                    return DropdownMenuItem(
+                      value: plataforma,
+                      child: Text(plataforma),
+                    );
+                  }).toList(),
+                  onChanged: (valor) {
+                    setState(() {
+                      plataformaSeleccionada = valor;
+                    });
+                  },
                 ),
+                const SizedBox(height: 12),
+                // Jugador destacado
                 TextField(
                   controller: jugadorDestacadoCrtl,
-                  style: const TextStyle(color: Colors.white),
-                  decoration: const InputDecoration(
-                    hintText: 'Jugador destacado',
-                    hintStyle: TextStyle(color: Colors.white54),
+                  style: const TextStyle(color: Colors.white, fontSize: 16),
+                  decoration: InputDecoration(
+                    labelText: 'Jugador destacado',
+                    labelStyle: const TextStyle(color: Colors.white),
+                    filled: true,
+                    fillColor: const Color(0xFF2C2C2C),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                 ),
-                TextField(
-                  controller: imagenUrlCrtl,
-                  style: const TextStyle(color: Colors.white),
-                  decoration: const InputDecoration(
-                    hintText: 'URL de la imagen',
-                    hintStyle: TextStyle(color: Colors.white54),
+                const SizedBox(height: 12),
+                // Imagen
+                DropdownButtonFormField<String>(
+                  decoration: InputDecoration(
+                    labelText: 'Imagen',
+                    labelStyle: const TextStyle(color: Colors.white),
+                    filled: true,
+                    fillColor: const Color(0xFF2C2C2C),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
+                  dropdownColor: const Color(0xFF2C2C2C),
+                  style: const TextStyle(color: Colors.white, fontSize: 14),
+                  value: imagenUrlCrtl.text.isNotEmpty
+                      ? imagenUrlCrtl.text
+                      : null,
+                  items: imagenesEjemplo.map((imgPath) {
+                    final nombre = imgPath.split('/').last;
+                    return DropdownMenuItem(
+                      value: imgPath,
+                      child: Text(nombre),
+                    );
+                  }).toList(),
+                  onChanged: (valor) {
+                    setState(() {
+                      imagenUrlCrtl.text = valor ?? '';
+                    });
+                  },
                 ),
               ],
             ),
@@ -321,8 +432,8 @@ class _ListaJuegosViewState extends State<ListaJuegosView> {
             ElevatedButton.icon(
               onPressed: () async {
                 final juego = juegoCrtl.text.trim();
-                final genero = generoCrtl.text.trim();
-                final plataforma = plataformaCrtl.text.trim();
+                final genero = generoSeleccionado ?? '';
+                final plataforma = plataformaSeleccionada ?? '';
                 final jugador = jugadorDestacadoCrtl.text.trim();
                 final imagenUrl = imagenUrlCrtl.text.trim();
 
